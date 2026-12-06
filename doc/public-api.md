@@ -11,9 +11,8 @@ SharpAV2 and SharpVP9, and two checks run on every `dotnet build` of each:
   listed - an addition breaks no one - and a listed one that is gone fails the build with RS0017.
 - **Package validation.** Each package being built is checked for its target frameworks agreeing
   with one another: what netstandard2.0 offers, net472, net10.0 and net11.0 have to offer too. A library with a release
-  is compared with it as well (`PackageValidationBaselineVersion` in its project, 0.3.2 now), and every
-  binary or source breaking change fails the build with a CP error. SharpAV2, SharpAVX, SharpVP9,
-  SharpH261, SharpH262, SharpH263, SharpMPEG4 and SharpProRes have no release yet.
+  is compared with it as well (`PackageValidationBaselineVersion` in its project, 0.4.0 now), and every
+  binary or source breaking change fails the build with a CP error.
 
 ## Adding to the API
 
@@ -57,18 +56,8 @@ rebuild and validates whatever binaries are already in `bin`.
 
 ## What is recorded now
 
-Against 0.3.2, the `CompatibilitySuppressions.xml` files record what 0.4.0 changes, about a thousand
-breaks, each once for each target framework 0.3.2 had: its net481 against the net472 that a net481
-application now gets, and net10.0 and net11.0 against their own:
-
-- **SharpISOBMFF**: the boxes as generated now - fields renamed, retyped or gone, boxes of other base
-  types, a few boxes removed - and `IMp4Serializable` with `Syntax` and `Trace`. On .NET Framework,
-  `StreamExtensions`, the polyfill of .NET 7's `Stream.ReadExactly`, is internal now.
-- **SharpAV1**: the types of AOM's syntax moved to SharpAVX (`AomStream`, `IAomContext`,
-  `IAomSerializable`, ...), and the context's members as generated now.
-- **SharpH264, SharpH265, SharpH266, SharpH26X**: members of the contexts and the syntax as generated
-  now, and `IItuSerializable.Syntax`.
-- **SharpMP4**: the builders' and tracks' interfaces with new members, `TrackBase.ProcessSample`, and
-  `ParseSample` gone.
-- **SharpMP4Common**: `Bitstream` and `RbspBitstream` with their reads no longer virtual and their
-  fields no longer protected.
+Against 0.4.0, `src/SharpMP4/CompatibilitySuppressions.xml` records what 0.5.0 changes: `TrackContext`'s
+`FragmentSampleDts`, `FragmentSampleStartAddress`, `FragmentSampleTrunIndex` and
+`FragmentSampleTrunEntryIndex` are gone, a fragment's samples now read from the track's tables of each
+fragment, once for each target framework 0.4.0 and 0.5.0 share: netstandard2.0, net472 and net10.0. 0.4.0's
+net8.0 is left out of the comparison, as net8.0 is no longer a target.

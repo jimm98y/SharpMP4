@@ -330,6 +330,8 @@ SharpH262.H262Context.SequenceHeader.get -> SharpH262.SequenceHeader
 SharpH262.H262Context.SequenceHeader.set -> void
 SharpH262.H262Context.SequenceScalableExtension.get -> SharpH262.SequenceScalableExtension
 SharpH262.H262Context.SequenceScalableExtension.set -> void
+SharpH262.H262Context.Strict.get -> bool
+SharpH262.H262Context.Strict.set -> void
 SharpH262.H262Context.VerticalSize.get -> uint
 SharpH262.H262Context.WriteUnit(SharpH26X.ItuStream stream, SharpH26X.IItuSerializable unit) -> void
 SharpH262.H262ExtensionIds

@@ -255,6 +255,11 @@ SharpMP4.Readers.CharacterCodedString.IsLittleEndian.get -> bool
 SharpMP4.Readers.CharacterCodedString.Text.get -> string
 SharpMP4.Readers.ContainerExtensions
 SharpMP4.Readers.ExifTags
+SharpMP4.Readers.FragmentTable<T>
+SharpMP4.Readers.FragmentTable<T>.Clear() -> void
+SharpMP4.Readers.FragmentTable<T>.Count.get -> int
+SharpMP4.Readers.FragmentTable<T>.GetEnumerator() -> System.Collections.Generic.IEnumerator<T>
+SharpMP4.Readers.FragmentTable<T>.this[int index].get -> T
 SharpMP4.Readers.ImageGrid
 SharpMP4.Readers.ImageGrid.Columns.get -> int
 SharpMP4.Readers.ImageGrid.ImageGrid(int rows, int columns, uint outputWidth, uint outputHeight) -> void
@@ -307,6 +312,7 @@ SharpMP4.Readers.MediaSample.IsRandomAccessPoint.get -> bool
 SharpMP4.Readers.MediaSample.IsRandomAccessPoint.set -> void
 SharpMP4.Readers.MediaSample.LongDuration.get -> long
 SharpMP4.Readers.MediaSample.LongDuration.set -> void
+SharpMP4.Readers.MediaSample.MediaSample() -> void
 SharpMP4.Readers.MediaSample.MediaSample(long pts, long dts, long duration, System.ArraySegment<byte> data, bool isRandomAccessPoint = true) -> void
 SharpMP4.Readers.MediaSample.Offset.get -> long
 SharpMP4.Readers.MediaSample.Offset.set -> void
@@ -388,14 +394,10 @@ SharpMP4.Readers.TrackContext.FragmentProtection.get -> SharpMP4.Encryption.Trac
 SharpMP4.Readers.TrackContext.FragmentProtection.set -> void
 SharpMP4.Readers.TrackContext.FragmentSampleCount.get -> int
 SharpMP4.Readers.TrackContext.FragmentSampleCount.set -> void
-SharpMP4.Readers.TrackContext.FragmentSampleDts.get -> long[]
-SharpMP4.Readers.TrackContext.FragmentSampleDts.set -> void
-SharpMP4.Readers.TrackContext.FragmentSampleStartAddress.get -> long[]
-SharpMP4.Readers.TrackContext.FragmentSampleStartAddress.set -> void
-SharpMP4.Readers.TrackContext.FragmentSampleTrunEntryIndex.get -> int[]
-SharpMP4.Readers.TrackContext.FragmentSampleTrunEntryIndex.set -> void
-SharpMP4.Readers.TrackContext.FragmentSampleTrunIndex.get -> int[]
-SharpMP4.Readers.TrackContext.FragmentSampleTrunIndex.set -> void
+SharpMP4.Readers.TrackContext.FragmentSampleDts.get -> SharpMP4.Readers.FragmentTable<long>
+SharpMP4.Readers.TrackContext.FragmentSampleStartAddress.get -> SharpMP4.Readers.FragmentTable<long>
+SharpMP4.Readers.TrackContext.FragmentSampleTrunEntryIndex.get -> SharpMP4.Readers.FragmentTable<int>
+SharpMP4.Readers.TrackContext.FragmentSampleTrunIndex.get -> SharpMP4.Readers.FragmentTable<int>
 SharpMP4.Readers.TrackContext.FramesInChunkList.get -> uint[]
 SharpMP4.Readers.TrackContext.FramesInChunkList.set -> void
 SharpMP4.Readers.TrackContext.IsReadingFragments.get -> bool
@@ -461,8 +463,11 @@ SharpMP4.Readers.VideoReader.Mvex.get -> SharpISOBMFF.MovieExtendsBox
 SharpMP4.Readers.VideoReader.Mvex.set -> void
 SharpMP4.Readers.VideoReader.Parse(SharpISOBMFF.Container container) -> void
 SharpMP4.Readers.VideoReader.ParseSample(uint trackID, System.ArraySegment<byte> sample) -> System.Collections.Generic.IEnumerable<System.ArraySegment<byte>>
+SharpMP4.Readers.VideoReader.ParseSample(uint trackID, System.ArraySegment<byte> sample, System.Collections.Generic.List<System.ArraySegment<byte>> units) -> void
 SharpMP4.Readers.VideoReader.ReadSample(uint trackID) -> SharpMP4.Readers.MediaSample
+SharpMP4.Readers.VideoReader.ReadSample(uint trackID, SharpMP4.Readers.MediaSample sample) -> bool
 SharpMP4.Readers.VideoReader.ReadSamples(uint trackID, int maxCount) -> SharpMP4.Readers.MediaSample
+SharpMP4.Readers.VideoReader.ReadSamples(uint trackID, int maxCount, SharpMP4.Readers.MediaSample sample) -> bool
 SharpMP4.Readers.VideoReader.SeekSample(uint trackID, uint sampleIndex) -> void
 SharpMP4.Readers.VideoReader.ThrowOnMissingKey.get -> bool
 SharpMP4.Readers.VideoReader.ThrowOnMissingKey.set -> void
@@ -624,6 +629,95 @@ SharpMP4.Tracks.AmrTrack.ParseFrames(byte[] buffer, int offset, int length) -> S
 SharpMP4.Tracks.AmrTrack.SampleRate.get -> uint
 SharpMP4.Tracks.AmrTrack.SamplesPerFrame.get -> int
 SharpMP4.Tracks.AmrTrack.Vendor.get -> uint
+SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsComponents.Core = 1 -> SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsComponents.CoreX96 = 4 -> SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsComponents.CoreXch = 8 -> SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsComponents.CoreXxch = 2 -> SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsComponents.Lbr = 256 -> SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsComponents.None = 0 -> SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsComponents.SubstreamCore = 16 -> SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsComponents.X96 = 128 -> SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsComponents.Xbr = 32 -> SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsComponents.Xll = 512 -> SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsComponents.Xxch = 64 -> SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsFrame
+SharpMP4.Tracks.DtsFrame.Amode.get -> byte
+SharpMP4.Tracks.DtsFrame.Amode.set -> void
+SharpMP4.Tracks.DtsFrame.AssetCount.get -> int
+SharpMP4.Tracks.DtsFrame.AssetCount.set -> void
+SharpMP4.Tracks.DtsFrame.BitDepth.get -> int
+SharpMP4.Tracks.DtsFrame.ChannelCount.get -> byte
+SharpMP4.Tracks.DtsFrame.ChannelLayout.get -> ushort
+SharpMP4.Tracks.DtsFrame.Coding.get -> string
+SharpMP4.Tracks.DtsFrame.Components.get -> SharpMP4.Tracks.DtsComponents
+SharpMP4.Tracks.DtsFrame.Components.set -> void
+SharpMP4.Tracks.DtsFrame.CoreLength.get -> int
+SharpMP4.Tracks.DtsFrame.CoreLength.set -> void
+SharpMP4.Tracks.DtsFrame.CoreSamples.get -> int
+SharpMP4.Tracks.DtsFrame.CoreSamples.set -> void
+SharpMP4.Tracks.DtsFrame.CoreSamplingRate.get -> uint
+SharpMP4.Tracks.DtsFrame.DtsFrame() -> void
+SharpMP4.Tracks.DtsFrame.EmbeddedStereo.get -> bool
+SharpMP4.Tracks.DtsFrame.EmbeddedStereo.set -> void
+SharpMP4.Tracks.DtsFrame.ExtAudio.get -> bool
+SharpMP4.Tracks.DtsFrame.ExtAudio.set -> void
+SharpMP4.Tracks.DtsFrame.ExtAudioId.get -> byte
+SharpMP4.Tracks.DtsFrame.ExtAudioId.set -> void
+SharpMP4.Tracks.DtsFrame.HasCore.get -> bool
+SharpMP4.Tracks.DtsFrame.HasCore.set -> void
+SharpMP4.Tracks.DtsFrame.HasStaticFields.get -> bool
+SharpMP4.Tracks.DtsFrame.HasStaticFields.set -> void
+SharpMP4.Tracks.DtsFrame.HasSubstream.get -> bool
+SharpMP4.Tracks.DtsFrame.HasSubstream.set -> void
+SharpMP4.Tracks.DtsFrame.Length.get -> int
+SharpMP4.Tracks.DtsFrame.Length.set -> void
+SharpMP4.Tracks.DtsFrame.Lff.get -> byte
+SharpMP4.Tracks.DtsFrame.Lff.set -> void
+SharpMP4.Tracks.DtsFrame.Pcmr.get -> byte
+SharpMP4.Tracks.DtsFrame.Pcmr.set -> void
+SharpMP4.Tracks.DtsFrame.Rate.get -> byte
+SharpMP4.Tracks.DtsFrame.Rate.set -> void
+SharpMP4.Tracks.DtsFrame.SamplesPerFrame.get -> int
+SharpMP4.Tracks.DtsFrame.SamplingRate.get -> uint
+SharpMP4.Tracks.DtsFrame.Sfreq.get -> byte
+SharpMP4.Tracks.DtsFrame.Sfreq.set -> void
+SharpMP4.Tracks.DtsFrame.SpeakerMask.get -> ushort
+SharpMP4.Tracks.DtsFrame.SpeakerMask.set -> void
+SharpMP4.Tracks.DtsFrame.StreamConstruction.get -> byte
+SharpMP4.Tracks.DtsFrame.SubstreamBitDepth.get -> byte
+SharpMP4.Tracks.DtsFrame.SubstreamBitDepth.set -> void
+SharpMP4.Tracks.DtsFrame.SubstreamChannels.get -> int
+SharpMP4.Tracks.DtsFrame.SubstreamChannels.set -> void
+SharpMP4.Tracks.DtsFrame.SubstreamLength.get -> int
+SharpMP4.Tracks.DtsFrame.SubstreamLength.set -> void
+SharpMP4.Tracks.DtsFrame.SubstreamSamples.get -> int
+SharpMP4.Tracks.DtsFrame.SubstreamSamples.set -> void
+SharpMP4.Tracks.DtsFrame.SubstreamSamplingRate.get -> uint
+SharpMP4.Tracks.DtsFrame.SubstreamSamplingRate.set -> void
+SharpMP4.Tracks.DtsTrack
+SharpMP4.Tracks.DtsTrack.AvgBitRate.get -> uint
+SharpMP4.Tracks.DtsTrack.AvgBitRate.set -> void
+SharpMP4.Tracks.DtsTrack.BufferSizeDB.get -> uint
+SharpMP4.Tracks.DtsTrack.BufferSizeDB.set -> void
+SharpMP4.Tracks.DtsTrack.ChannelCount.get -> byte
+SharpMP4.Tracks.DtsTrack.ChannelLayout.get -> ushort
+SharpMP4.Tracks.DtsTrack.Coding.get -> string
+SharpMP4.Tracks.DtsTrack.CoreLayout.get -> byte
+SharpMP4.Tracks.DtsTrack.CoreLfePresent.get -> bool
+SharpMP4.Tracks.DtsTrack.CoreSize.get -> ushort
+SharpMP4.Tracks.DtsTrack.DtsTrack(SharpISOBMFF.Box config, uint timescale = 0, int sampleDuration = -1) -> void
+SharpMP4.Tracks.DtsTrack.DtsTrack(SharpMP4.Tracks.DtsFrame frame) -> void
+SharpMP4.Tracks.DtsTrack.LbrDurationMod.get -> bool
+SharpMP4.Tracks.DtsTrack.MaxBitRate.get -> uint
+SharpMP4.Tracks.DtsTrack.MaxBitRate.set -> void
+SharpMP4.Tracks.DtsTrack.MultiAsset.get -> bool
+SharpMP4.Tracks.DtsTrack.ObjectTypeIndication.get -> byte
+SharpMP4.Tracks.DtsTrack.PcmSampleDepth.get -> byte
+SharpMP4.Tracks.DtsTrack.SamplesPerFrame.get -> int
+SharpMP4.Tracks.DtsTrack.SamplingRate.get -> uint
+SharpMP4.Tracks.DtsTrack.StereoDownmix.get -> bool
+SharpMP4.Tracks.DtsTrack.StreamConstruction.get -> byte
 SharpMP4.Tracks.EAC3Track
 SharpMP4.Tracks.EAC3Track.ChannelCount.get -> byte
 SharpMP4.Tracks.EAC3Track.DataRate.get -> ushort
@@ -814,6 +908,13 @@ SharpMP4.Tracks.MPEG4Track
 SharpMP4.Tracks.MPEG4Track.MPEG4Track() -> void
 SharpMP4.Tracks.MPEG4Track.MPEG4Track(SharpISOBMFF.Box config, uint timescale, int sampleDuration) -> void
 SharpMP4.Tracks.MPEG4Track.MPEG4Track(uint timescale, int sampleDuration) -> void
+SharpMP4.Tracks.MetadataTrack
+SharpMP4.Tracks.MetadataTrack.CopyMetadataTo<T>(T clone) -> T
+SharpMP4.Tracks.MetadataTrack.DescribedTrackIDs.get -> System.Collections.Generic.IList<uint>
+SharpMP4.Tracks.MetadataTrack.DescribedTrackIDs.set -> void
+SharpMP4.Tracks.MetadataTrack.MetadataTrack(uint timescale, string handlerType = "meta") -> void
+SharpMP4.Tracks.MetadataTrack.SampleEntry.get -> SharpISOBMFF.Box
+SharpMP4.Tracks.MetadataTrack.SampleEntry.set -> void
 SharpMP4.Tracks.MjpegTrack
 SharpMP4.Tracks.MjpegTrack.ChromaFormat.get -> int
 SharpMP4.Tracks.MjpegTrack.Coding.get -> string
@@ -913,6 +1014,13 @@ SharpMP4.Tracks.SubtitleTrackBase.SampleEntry.get -> SharpISOBMFF.Box
 SharpMP4.Tracks.SubtitleTrackBase.SampleEntry.set -> void
 SharpMP4.Tracks.SubtitleTrackBase.SubtitleTrackBase() -> void
 SharpMP4.Tracks.SubtitleTrackBase.WithSampleEntryOf<T>(T clone) -> T
+SharpMP4.Tracks.TextMetadataTrack
+SharpMP4.Tracks.TextMetadataTrack.ContentEncoding.get -> string
+SharpMP4.Tracks.TextMetadataTrack.ContentEncoding.set -> void
+SharpMP4.Tracks.TextMetadataTrack.MimeFormat.get -> string
+SharpMP4.Tracks.TextMetadataTrack.MimeFormat.set -> void
+SharpMP4.Tracks.TextMetadataTrack.TextMetadataTrack(SharpISOBMFF.TextMetaDataSampleEntry entry, uint timescale, string handlerType = "meta") -> void
+SharpMP4.Tracks.TextMetadataTrack.TextMetadataTrack(string mimeFormat, string contentEncoding = null, uint timescale = 1000) -> void
 SharpMP4.Tracks.TimedTextTrack
 SharpMP4.Tracks.TimedTextTrack.TimedTextTrack(SharpISOBMFF.Box entry, uint timescale, string handlerType) -> void
 SharpMP4.Tracks.TimedTextTrack.TimedTextTrack(uint timescale = 1000, string handlerType = "text") -> void
@@ -960,6 +1068,13 @@ SharpMP4.Tracks.TtmlTrack.SchemaLocation.get -> string
 SharpMP4.Tracks.TtmlTrack.SchemaLocation.set -> void
 SharpMP4.Tracks.TtmlTrack.TtmlTrack(SharpISOBMFF.XMLSubtitleSampleEntry entry, uint timescale, string handlerType) -> void
 SharpMP4.Tracks.TtmlTrack.TtmlTrack(uint timescale = 1000) -> void
+SharpMP4.Tracks.UriMetadataTrack
+SharpMP4.Tracks.UriMetadataTrack.InitializationData.get -> byte[]
+SharpMP4.Tracks.UriMetadataTrack.InitializationData.set -> void
+SharpMP4.Tracks.UriMetadataTrack.Uri.get -> string
+SharpMP4.Tracks.UriMetadataTrack.Uri.set -> void
+SharpMP4.Tracks.UriMetadataTrack.UriMetadataTrack(SharpISOBMFF.URIMetaSampleEntry entry, uint timescale, string handlerType = "meta") -> void
+SharpMP4.Tracks.UriMetadataTrack.UriMetadataTrack(string uri, byte[] initializationData = null, uint timescale = 1000) -> void
 SharpMP4.Tracks.VP9Track
 SharpMP4.Tracks.VP9Track.ColourPrimaries.get -> byte
 SharpMP4.Tracks.VP9Track.ColourPrimaries.set -> void
@@ -979,10 +1094,21 @@ SharpMP4.Tracks.WebVttTrack.SourceLabel.get -> string
 SharpMP4.Tracks.WebVttTrack.SourceLabel.set -> void
 SharpMP4.Tracks.WebVttTrack.WebVttTrack(SharpISOBMFF.WVTTSampleEntry entry, uint timescale) -> void
 SharpMP4.Tracks.WebVttTrack.WebVttTrack(uint timescale = 1000) -> void
+SharpMP4.Tracks.XmlMetadataTrack
+SharpMP4.Tracks.XmlMetadataTrack.ContentEncoding.get -> string
+SharpMP4.Tracks.XmlMetadataTrack.ContentEncoding.set -> void
+SharpMP4.Tracks.XmlMetadataTrack.Namespace.get -> string
+SharpMP4.Tracks.XmlMetadataTrack.Namespace.set -> void
+SharpMP4.Tracks.XmlMetadataTrack.SchemaLocation.get -> string
+SharpMP4.Tracks.XmlMetadataTrack.SchemaLocation.set -> void
+SharpMP4.Tracks.XmlMetadataTrack.XmlMetadataTrack(SharpISOBMFF.XMLMetaDataSampleEntry entry, uint timescale, string handlerType = "meta") -> void
+SharpMP4.Tracks.XmlMetadataTrack.XmlMetadataTrack(string ns, string schemaLocation = null, string contentEncoding = null, uint timescale = 1000) -> void
 SharpMP4.Utils
 abstract SharpMP4.Encryption.NalSubsampleSplitter.HeaderBytes.get -> int
 abstract SharpMP4.Encryption.NalSubsampleSplitter.Read(SharpH26X.ItuStream stream, int length) -> ulong?
 abstract SharpMP4.Encryption.SubsampleSplitter.Split(byte[] buffer, int offset, int length, bool wholeBlocks) -> SharpMP4.Encryption.EncryptionSubsample[]
+abstract SharpMP4.Tracks.MetadataTrack.CreateMetadataSampleEntry() -> SharpISOBMFF.MetaDataSampleEntry
+abstract SharpMP4.Tracks.MetadataTrack.SampleEntryType.get -> string
 abstract SharpMP4.Tracks.SubtitleTrackBase.CreateSample(System.Collections.Generic.IReadOnlyList<SharpMP4.Tracks.SubtitleCue> cues) -> byte[]
 abstract SharpMP4.Tracks.SubtitleTrackBase.ParseCues(byte[] buffer, int offset, int length, long start, long duration) -> System.Collections.Generic.IReadOnlyList<SharpMP4.Tracks.SubtitleCue>
 abstract SharpMP4.Tracks.TrackBase.Clone() -> SharpMP4.Tracks.ITrack
@@ -1010,6 +1136,13 @@ const SharpMP4.Tracks.AV1Track.BRAND = "av01" -> string
 const SharpMP4.Tracks.AV2Track.BRAND = "av02" -> string
 const SharpMP4.Tracks.AlacTrack.CONFIG_SIZE = 24 -> int
 const SharpMP4.Tracks.AlacTrack.DEFAULT_FRAME_LENGTH = 4096 -> uint
+const SharpMP4.Tracks.DtsFrame.CoreSyncWord = 2147385345 -> uint
+const SharpMP4.Tracks.DtsFrame.MinimumLength = 11 -> int
+const SharpMP4.Tracks.DtsFrame.SubstreamSyncWord = 1683496997 -> uint
+const SharpMP4.Tracks.DtsTrack.DTSHD_HRA_OBJECT_TYPE_INDICATION = 170 -> byte
+const SharpMP4.Tracks.DtsTrack.DTSHD_MA_OBJECT_TYPE_INDICATION = 171 -> byte
+const SharpMP4.Tracks.DtsTrack.DTS_EXPRESS_OBJECT_TYPE_INDICATION = 172 -> byte
+const SharpMP4.Tracks.DtsTrack.DTS_OBJECT_TYPE_INDICATION = 169 -> byte
 const SharpMP4.Tracks.FlacTrack.STREAMINFO = 0 -> byte
 const SharpMP4.Tracks.FlacTrack.STREAMINFO_SIZE = 34 -> int
 const SharpMP4.Tracks.H262Track.MPEG1 = 106 -> byte
@@ -1026,6 +1159,7 @@ const SharpMP4.Tracks.H266Track.BRAND = "vvc1" -> string
 const SharpMP4.Tracks.H26XTrackBase.MaxConfigurationSeiNalUnits = 8 -> int
 const SharpMP4.Tracks.MPEG4Track.VISUAL_ISO_14496_2 = 32 -> byte
 const SharpMP4.Tracks.MPEG4Track.VISUAL_STREAM = 4 -> byte
+const SharpMP4.Tracks.MetadataTrack.DescribesReference = "cdsc" -> string
 const SharpMP4.Tracks.MjpegTrack.JPEG_OBJECT_TYPE_INDICATION = 108 -> byte
 const SharpMP4.Tracks.Mp3Track.AUDIO_STREAM_TYPE = 5 -> byte
 const SharpMP4.Tracks.Mp3Track.MPEG1_AUDIO_OBJECT_TYPE_INDICATION = 107 -> byte
@@ -1075,6 +1209,7 @@ override SharpMP4.Tracks.AV1Track.HandlerName.get -> string
 override SharpMP4.Tracks.AV1Track.HandlerType.get -> string
 override SharpMP4.Tracks.AV1Track.Language.get -> string
 override SharpMP4.Tracks.AV1Track.Language.set -> void
+override SharpMP4.Tracks.AV1Track.ParseSample(byte[] buffer, int offset, int length, System.Collections.Generic.List<System.ArraySegment<byte>> units) -> void
 override SharpMP4.Tracks.AV1Track.ParseSample(byte[] sample, int sampleOffset, int sampleLength) -> System.Collections.Generic.IEnumerable<System.ArraySegment<byte>>
 override SharpMP4.Tracks.AV1Track.ProcessSample(byte[] buffer, int offset, int length, out System.ArraySegment<byte> output, out bool isRandomAccessPoint) -> void
 override SharpMP4.Tracks.AV1Track.ReturnsPreviousSample.get -> bool
@@ -1087,6 +1222,7 @@ override SharpMP4.Tracks.AV2Track.HandlerType.get -> string
 override SharpMP4.Tracks.AV2Track.Language.get -> string
 override SharpMP4.Tracks.AV2Track.Language.set -> void
 override SharpMP4.Tracks.AV2Track.ParseSample(byte[] buffer, int offset, int length) -> System.Collections.Generic.IEnumerable<System.ArraySegment<byte>>
+override SharpMP4.Tracks.AV2Track.ParseSample(byte[] buffer, int offset, int length, System.Collections.Generic.List<System.ArraySegment<byte>> units) -> void
 override SharpMP4.Tracks.AV2Track.ProcessSample(byte[] buffer, int offset, int length, out System.ArraySegment<byte> output, out bool isRandomAccessPoint) -> void
 override SharpMP4.Tracks.AV2Track.ReturnsPreviousSample.get -> bool
 override SharpMP4.Tracks.AlacTrack.Clone() -> SharpMP4.Tracks.ITrack
@@ -1106,6 +1242,14 @@ override SharpMP4.Tracks.AmrTrack.HandlerType.get -> string
 override SharpMP4.Tracks.AmrTrack.Language.get -> string
 override SharpMP4.Tracks.AmrTrack.Language.set -> void
 override SharpMP4.Tracks.AmrTrack.ProcessSample(byte[] buffer, int offset, int length, out System.ArraySegment<byte> output, out bool isRandomAccessPoint) -> void
+override SharpMP4.Tracks.DtsTrack.Clone() -> SharpMP4.Tracks.ITrack
+override SharpMP4.Tracks.DtsTrack.CreateSampleEntryBox() -> SharpISOBMFF.Box
+override SharpMP4.Tracks.DtsTrack.FillTkhdBox(SharpISOBMFF.TrackHeaderBox tkhd) -> void
+override SharpMP4.Tracks.DtsTrack.HandlerName.get -> string
+override SharpMP4.Tracks.DtsTrack.HandlerType.get -> string
+override SharpMP4.Tracks.DtsTrack.Language.get -> string
+override SharpMP4.Tracks.DtsTrack.Language.set -> void
+override SharpMP4.Tracks.DtsTrack.ProcessSample(byte[] buffer, int offset, int length, out System.ArraySegment<byte> output, out bool isRandomAccessPoint) -> void
 override SharpMP4.Tracks.EAC3Track.Clone() -> SharpMP4.Tracks.ITrack
 override SharpMP4.Tracks.EAC3Track.CreateSampleEntryBox() -> SharpISOBMFF.Box
 override SharpMP4.Tracks.EAC3Track.FillTkhdBox(SharpISOBMFF.TrackHeaderBox tkhd) -> void
@@ -1148,6 +1292,7 @@ override SharpMP4.Tracks.H262Track.HandlerType.get -> string
 override SharpMP4.Tracks.H262Track.Language.get -> string
 override SharpMP4.Tracks.H262Track.Language.set -> void
 override SharpMP4.Tracks.H262Track.ParseSample(byte[] buffer, int offset, int length) -> System.Collections.Generic.IEnumerable<System.ArraySegment<byte>>
+override SharpMP4.Tracks.H262Track.ParseSample(byte[] buffer, int offset, int length, System.Collections.Generic.List<System.ArraySegment<byte>> units) -> void
 override SharpMP4.Tracks.H262Track.ProcessSample(byte[] buffer, int offset, int length, out System.ArraySegment<byte> output, out bool isRandomAccessPoint) -> void
 override SharpMP4.Tracks.H262Track.ReturnsPreviousSample.get -> bool
 override SharpMP4.Tracks.H263Track.Clone() -> SharpMP4.Tracks.ITrack
@@ -1178,6 +1323,7 @@ override SharpMP4.Tracks.H26XTrackBase.HandlerType.get -> string
 override SharpMP4.Tracks.H26XTrackBase.Language.get -> string
 override SharpMP4.Tracks.H26XTrackBase.Language.set -> void
 override SharpMP4.Tracks.H26XTrackBase.ParseSample(byte[] buffer, int offset, int length) -> System.Collections.Generic.IEnumerable<System.ArraySegment<byte>>
+override SharpMP4.Tracks.H26XTrackBase.ParseSample(byte[] buffer, int offset, int length, System.Collections.Generic.List<System.ArraySegment<byte>> units) -> void
 override SharpMP4.Tracks.H26XTrackBase.ReturnsPreviousSample.get -> bool
 override SharpMP4.Tracks.MPEG4Track.Clone() -> SharpMP4.Tracks.ITrack
 override SharpMP4.Tracks.MPEG4Track.CreateSampleEntryBox() -> SharpISOBMFF.Box
@@ -1188,8 +1334,16 @@ override SharpMP4.Tracks.MPEG4Track.HandlerType.get -> string
 override SharpMP4.Tracks.MPEG4Track.Language.get -> string
 override SharpMP4.Tracks.MPEG4Track.Language.set -> void
 override SharpMP4.Tracks.MPEG4Track.ParseSample(byte[] buffer, int offset, int length) -> System.Collections.Generic.IEnumerable<System.ArraySegment<byte>>
+override SharpMP4.Tracks.MPEG4Track.ParseSample(byte[] buffer, int offset, int length, System.Collections.Generic.List<System.ArraySegment<byte>> units) -> void
 override SharpMP4.Tracks.MPEG4Track.ProcessSample(byte[] buffer, int offset, int length, out System.ArraySegment<byte> output, out bool isRandomAccessPoint) -> void
 override SharpMP4.Tracks.MPEG4Track.ReturnsPreviousSample.get -> bool
+override SharpMP4.Tracks.MetadataTrack.Dispose(bool disposing) -> void
+override SharpMP4.Tracks.MetadataTrack.FillTkhdBox(SharpISOBMFF.TrackHeaderBox tkhd) -> void
+override SharpMP4.Tracks.MetadataTrack.HandlerName.get -> string
+override SharpMP4.Tracks.MetadataTrack.HandlerType.get -> string
+override SharpMP4.Tracks.MetadataTrack.Language.get -> string
+override SharpMP4.Tracks.MetadataTrack.Language.set -> void
+override SharpMP4.Tracks.MetadataTrack.ProcessSample(byte[] buffer, int offset, int length, out System.ArraySegment<byte> output, out bool isRandomAccessPoint) -> void
 override SharpMP4.Tracks.MjpegTrack.Clone() -> SharpMP4.Tracks.ITrack
 override SharpMP4.Tracks.MjpegTrack.CreateSampleEntryBox() -> SharpISOBMFF.Box
 override SharpMP4.Tracks.MjpegTrack.Dispose(bool disposing) -> void
@@ -1245,6 +1399,9 @@ override SharpMP4.Tracks.SubtitleTrackBase.FillTkhdBox(SharpISOBMFF.TrackHeaderB
 override SharpMP4.Tracks.SubtitleTrackBase.Language.get -> string
 override SharpMP4.Tracks.SubtitleTrackBase.Language.set -> void
 override SharpMP4.Tracks.SubtitleTrackBase.ProcessSample(byte[] buffer, int offset, int length, out System.ArraySegment<byte> output, out bool isRandomAccessPoint) -> void
+override SharpMP4.Tracks.TextMetadataTrack.Clone() -> SharpMP4.Tracks.ITrack
+override SharpMP4.Tracks.TextMetadataTrack.CreateMetadataSampleEntry() -> SharpISOBMFF.MetaDataSampleEntry
+override SharpMP4.Tracks.TextMetadataTrack.SampleEntryType.get -> string
 override SharpMP4.Tracks.TimedTextTrack.Clone() -> SharpMP4.Tracks.ITrack
 override SharpMP4.Tracks.TimedTextTrack.CreateSample(System.Collections.Generic.IReadOnlyList<SharpMP4.Tracks.SubtitleCue> cues) -> byte[]
 override SharpMP4.Tracks.TimedTextTrack.CreateSampleEntryBox() -> SharpISOBMFF.Box
@@ -1257,6 +1414,9 @@ override SharpMP4.Tracks.TtmlTrack.CreateSampleEntryBox() -> SharpISOBMFF.Box
 override SharpMP4.Tracks.TtmlTrack.HandlerName.get -> string
 override SharpMP4.Tracks.TtmlTrack.HandlerType.get -> string
 override SharpMP4.Tracks.TtmlTrack.ParseCues(byte[] buffer, int offset, int length, long start, long duration) -> System.Collections.Generic.IReadOnlyList<SharpMP4.Tracks.SubtitleCue>
+override SharpMP4.Tracks.UriMetadataTrack.Clone() -> SharpMP4.Tracks.ITrack
+override SharpMP4.Tracks.UriMetadataTrack.CreateMetadataSampleEntry() -> SharpISOBMFF.MetaDataSampleEntry
+override SharpMP4.Tracks.UriMetadataTrack.SampleEntryType.get -> string
 override SharpMP4.Tracks.VP9Track.Clone() -> SharpMP4.Tracks.ITrack
 override SharpMP4.Tracks.VP9Track.CreateSampleEntryBox() -> SharpISOBMFF.Box
 override SharpMP4.Tracks.VP9Track.FillTkhdBox(SharpISOBMFF.TrackHeaderBox tkhd) -> void
@@ -1264,6 +1424,7 @@ override SharpMP4.Tracks.VP9Track.HandlerName.get -> string
 override SharpMP4.Tracks.VP9Track.HandlerType.get -> string
 override SharpMP4.Tracks.VP9Track.Language.get -> string
 override SharpMP4.Tracks.VP9Track.Language.set -> void
+override SharpMP4.Tracks.VP9Track.ParseSample(byte[] buffer, int offset, int length, System.Collections.Generic.List<System.ArraySegment<byte>> units) -> void
 override SharpMP4.Tracks.VP9Track.ParseSample(byte[] sample, int sampleOffset, int sampleLength) -> System.Collections.Generic.IEnumerable<System.ArraySegment<byte>>
 override SharpMP4.Tracks.VP9Track.ProcessSample(byte[] buffer, int offset, int length, out System.ArraySegment<byte> output, out bool isRandomAccessPoint) -> void
 override SharpMP4.Tracks.WebVttTrack.Clone() -> SharpMP4.Tracks.ITrack
@@ -1272,6 +1433,10 @@ override SharpMP4.Tracks.WebVttTrack.CreateSampleEntryBox() -> SharpISOBMFF.Box
 override SharpMP4.Tracks.WebVttTrack.HandlerName.get -> string
 override SharpMP4.Tracks.WebVttTrack.HandlerType.get -> string
 override SharpMP4.Tracks.WebVttTrack.ParseCues(byte[] buffer, int offset, int length, long start, long duration) -> System.Collections.Generic.IReadOnlyList<SharpMP4.Tracks.SubtitleCue>
+override SharpMP4.Tracks.XmlMetadataTrack.Clone() -> SharpMP4.Tracks.ITrack
+override SharpMP4.Tracks.XmlMetadataTrack.CreateMetadataSampleEntry() -> SharpISOBMFF.MetaDataSampleEntry
+override SharpMP4.Tracks.XmlMetadataTrack.SampleEntryType.get -> string
+override sealed SharpMP4.Tracks.MetadataTrack.CreateSampleEntryBox() -> SharpISOBMFF.Box
 static SharpMP4.Builders.ImageBuilder.Create(SharpMP4.Builders.IMp4Output output, SharpMP4.Builders.ImageFormat format, SharpMP4.Builders.ImageBuilderOptions options = null) -> SharpMP4.Builders.IImageBuilder
 static SharpMP4.Builders.Mp4BuilderExtensions.ProcessAnnexBTrackSample(this SharpMP4.Builders.IMp4Builder builder, uint trackID, System.ArraySegment<byte> sample, int sampleDuration = -1, int compositionOffset = 0) -> void
 static SharpMP4.Builders.Mp4BuilderExtensions.ProcessAnnexBTrackSample(this SharpMP4.Builders.IMp4Builder builder, uint trackID, byte[] sample, int sampleDuration = -1, int compositionOffset = 0) -> void
@@ -1319,6 +1484,14 @@ static SharpMP4.Tracks.AdtsHeader.TryParse(byte[] buffer, int offset, int length
 static SharpMP4.Tracks.AdtsHeader.TryParse(byte[] sample, out SharpMP4.Tracks.AdtsHeader header) -> bool
 static SharpMP4.Tracks.AlacTrack.IsAlac(SharpISOBMFF.Box config) -> bool
 static SharpMP4.Tracks.AmrTrack.FrameLength(byte header, bool wideband) -> int
+static SharpMP4.Tracks.DtsFrame.ChannelsOf(ushort layout) -> byte
+static SharpMP4.Tracks.DtsFrame.FrameDurationCodeOf(int samples) -> int
+static SharpMP4.Tracks.DtsFrame.Parse(byte[] buffer, int offset, int length) -> SharpMP4.Tracks.DtsFrame
+static SharpMP4.Tracks.DtsFrame.Parse(byte[] frame) -> SharpMP4.Tracks.DtsFrame
+static SharpMP4.Tracks.DtsFrame.TryParse(byte[] buffer, int offset, int length, out SharpMP4.Tracks.DtsFrame dtsFrame) -> bool
+static SharpMP4.Tracks.DtsFrame.TryParse(byte[] frame, out SharpMP4.Tracks.DtsFrame dtsFrame) -> bool
+static SharpMP4.Tracks.DtsTrack.IsDts(SharpISOBMFF.Box config) -> bool
+static SharpMP4.Tracks.DtsTrack.ParseFrames(byte[] buffer, int offset, int length) -> System.Collections.Generic.IEnumerable<System.ArraySegment<byte>>
 static SharpMP4.Tracks.FlacStreamHeader.HasMarker(byte[] buffer, int offset, int length) -> bool
 static SharpMP4.Tracks.FlacStreamHeader.Parse(byte[] buffer, int offset, int length) -> SharpMP4.Tracks.FlacStreamHeader
 static SharpMP4.Tracks.FlacStreamHeader.Parse(byte[] header) -> SharpMP4.Tracks.FlacStreamHeader
@@ -1328,6 +1501,10 @@ static SharpMP4.Tracks.H262Track.IsH262(byte objectTypeIndication) -> bool
 static SharpMP4.Tracks.H26XTrackBase.IsDeclarativeSei(System.Collections.Generic.IEnumerable<uint> payloadTypes) -> bool
 static SharpMP4.Tracks.H26XTrackBase.SameBytes(byte[] kept, byte[] buffer, int offset, int length) -> bool
 static SharpMP4.Tracks.MPEG4Track.IsMPEG4Visual(byte objectTypeIndication) -> bool
+static SharpMP4.Tracks.MetadataTrack.Create(SharpISOBMFF.Box entry, uint timescale, string handlerType = "meta") -> SharpMP4.Tracks.MetadataTrack
+static SharpMP4.Tracks.MetadataTrack.CreateTrackReferenceBox(SharpMP4.Tracks.ITrack track) -> SharpISOBMFF.TrackReferenceBox
+static SharpMP4.Tracks.MetadataTrack.DescribedTrackIDsOf(SharpISOBMFF.TrackBox trak) -> System.Collections.Generic.List<uint>
+static SharpMP4.Tracks.MetadataTrack.IsMetadata(SharpISOBMFF.Box entry) -> bool
 static SharpMP4.Tracks.MjpegTrack.IsMjpeg(string coding) -> bool
 static SharpMP4.Tracks.MjpegTrack.TryReadFrameHeader(byte[] buffer, int offset, int length, out int width, out int height, out int chromaFormat) -> bool
 static SharpMP4.Tracks.Mp3Track.IsMp3(SharpISOBMFF.Box config) -> bool
@@ -1351,11 +1528,14 @@ static SharpMP4.Utils.NalUnits(SharpMP4.Tracks.ITrack track, uint trackID, Syste
 static readonly SharpMP4.Tracks.AC3Track.AcmodChannels -> byte[]
 static readonly SharpMP4.Tracks.AC3Track.BitRates -> ushort[]
 static readonly SharpMP4.Tracks.AC3Track.SampleRates -> uint[]
+static readonly SharpMP4.Tracks.DtsFrame.CoreSampleRates -> uint[]
+static readonly SharpMP4.Tracks.DtsFrame.SubstreamSampleRates -> uint[]
 static readonly SharpMP4.Tracks.H262Track.QuickTimeEntries -> System.Collections.Generic.IReadOnlyDictionary<string, bool>
 virtual SharpMP4.Builders.FragmentedBlobOutput.Dispose(bool disposing) -> void
 virtual SharpMP4.Encryption.SubsampleSplitter.Supports(string scheme) -> bool
 virtual SharpMP4.Tracks.TrackBase.Dispose(bool disposing) -> void
 virtual SharpMP4.Tracks.TrackBase.GetContainerSamples() -> System.Collections.Generic.IEnumerable<byte[]>
 virtual SharpMP4.Tracks.TrackBase.ParseSample(byte[] buffer, int offset, int length) -> System.Collections.Generic.IEnumerable<System.ArraySegment<byte>>
+virtual SharpMP4.Tracks.TrackBase.ParseSample(byte[] buffer, int offset, int length, System.Collections.Generic.List<System.ArraySegment<byte>> units) -> void
 virtual SharpMP4.Tracks.TrackBase.ReturnsPreviousSample.get -> bool
 virtual SharpMP4.Tracks.TrackCreator.Invoke(uint trackID, SharpISOBMFF.Box sampleEntry, uint timescale, int sampleDuration, uint handlerType, string handlerName, SharpMP4.Common.IMp4Logger logger) -> SharpMP4.Tracks.ITrack
